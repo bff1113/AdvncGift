@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counting Down to Didiiiiii ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Romantic Script, Elegant Serif & Soft Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            script: ['"Dancing Script"', 'cursive'],
+                            serif: ['"Cormorant Garamond"', 'serif'],
+                            sans: ['"Quicksand"', 'sans-serif'],
+                        },
+                        colors: {
+                            blush: '#FADADD',
+                            roseSoft: '#E8A5B0',
+                            lavender: '#E6DFF5',
+                            cream: '#FFF9F5',
+                            champagne: '#F4DFC8',
+                            gold: '#D4A373',
+                            plum: '#4A2C40',
+                            plumMuted: '#7A566E',
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* Base Dreamy Background */
+        body {
+            background: linear-gradient(135deg, #FFF5F7 0%, #F7EEFC 45%, #FFF8F0 100%);
+            background-attachment: fixed;
+            color: #4A2C40;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 12px 40px rgba(155, 100, 130, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 24px rgba(122, 86, 110, 0.12);
+        }
+
+        /* Gentle Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(244, 180, 198, 0.4); }
+            50% { box-shadow: 0 0 38px rgba(212, 163, 115, 0.6); }
+        }
+        .glow-pulse {
+            animation: pulseGlow 3.5s ease-in-out infinite;
+        }
+
+        /* Flip / Pop Number transition */
+        .tick-pop {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Envelope Wax Seal Letter */
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-10px) scale(0.98);
+            transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, transform 0.7s ease, padding 0.6s ease;
+        }
+        .letter-paper.open {
+            max-height: 1400px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Polaroid Tilts */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 22px 12px;
+            box-shadow: 0 12px 28px rgba(74, 44, 64, 0.12);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+            box-shadow: 0 20px 38px rgba(74, 44, 64, 0.18);
+            z-index: 20;
+        }
+
+        /* Candle Flame Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+            50% { transform: scale(0.94, 1.06) rotate(-1deg); opacity: 0.9; }
+            75% { transform: scale(1.04, 0.96) rotate(3deg); opacity: 1; }
+        }
+        .candle-flame {
+            animation: flicker 0.18s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+            box-shadow: 0 0 18px #FFD166, 0 0 36px #FF9F1C, 0 0 54px rgba(255, 190, 118, 0.5);
+        }
+
+        /* Smoke Wisp */
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.7; }
+            50% { transform: translate(-40%, -35px) scale(1.3); opacity: 0.4; }
+            100% { transform: translate(-60%, -75px) scale(2); opacity: 0; }
+        }
+        .smoke-wisp {
+            animation: smokeRise 2.2s ease-out forwards;
+        }
+
+        /* Modal Backdrop */
+        .modal-fade {
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hide scrollbars inside horizontal areas cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-blush selection:text-plum">
+
+    <!-- Background Dreamy Bokeh & Floating Petals Canvas -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <!-- Foreground Celebration Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Floating Bottom Pill Navigation -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-pill rounded-full px-3 py-2 flex items-center gap-1 sm:gap-2 max-w-[95vw] overflow-x-auto no-scrollbar">
+        <a href="#countdown" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-plum hover:bg-blush/50 transition whitespace-nowrap">⏳ Timer</a>
+        <a href="#notes" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-plum hover:bg-blush/50 transition whitespace-nowrap">💌 Notes</a>
+        <a href="#surprise" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-plum hover:bg-blush/50 transition whitespace-nowrap">✨ Scratch</a>
+        <a href="#letter" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-plum hover:bg-blush/50 transition whitespace-nowrap">🪶 Letter</a>
+        <a href="#wish" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-plum hover:bg-blush/50 transition whitespace-nowrap">🎂 Wish</a>
+    </nav>
+
+    <!-- Top Right Controls: Music Box Toggle & Preview Celebration -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <button id="previewCelebrateBtn" title="Preview Birthday Celebration Mode" class="glass-pill rounded-full px-3.5 py-2 text-xs font-semibold text-plum hover:bg-blush/60 transition flex items-center gap-1.5 shadow-sm">
+            <span id="celebrateIcon">🎉</span>
+            <span class="hidden sm:inline" id="celebrateBtnText">Preview Party</span>
+        </button>
+        <button id="musicToggleBtn" title="Toggle Dreamy Music Box" class="glass-pill rounded-full w-10 h-10 flex items-center justify-center text-plum hover:bg-lavender/70 transition relative" aria-label="Toggle music">
+            <span id="musicIcon" class="text-base">🎵</span>
+            <span id="musicDot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-roseSoft opacity-0 transition-opacity"></span>
+        </button>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-32 space-y-24 sm:space-y-32">
+
+        <!-- 1. HERO & LIVE COUNTDOWN SECTION -->
+        <section id="countdown" class="text-center flex flex-col items-center justify-center min-h-[75vh]">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs sm:text-sm font-medium text-plumMuted mb-6 animate-float">
+                <span>✦</span>
+                <span>January 28, 2027</span>
+                <span>✦</span>
+            </div>
+
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-plum leading-tight drop-shadow-sm">
+                Happy Early Birthday,
+                <span class="block bg-gradient-to-r from-[#C86B85] via-[#9D6BA6] to-[#D49A6A] bg-clip-text text-transparent mt-1">
+                    Didiiiiii ✨
+                </span>
+            </h1>
+
+            <p id="countdownSubtitle" class="font-serif italic text-xl sm:text-2xl text-plumMuted max-w-xl mx-auto mt-4 mb-10 leading-relaxed">
+                Counting down every heartbeat until your special day, Didiiiiii ✨
+            </p>
+
+            <!-- Celebration Banner (Hidden until Birthday or Preview Mode) -->
+            <div id="celebrationBanner" class="hidden w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-10 mb-8 glow-pulse border-2 border-champagne/80">
+                <div class="text-4xl sm:text-5xl mb-3">🎂💖🎉</div>
+                <h2 class="font-script text-4xl sm:text-6xl text-plum mb-3">It's Finally Your Day!</h2>
+                <p class="font-serif text-lg sm:text-xl text-plumMuted leading-relaxed">
+                    Happy Birthday to the most wonderful, chaotic, warm-hearted elder sister in the universe. May 2027 bring you endless laughter, soft mornings, and every dream you quietly wish for.
+                </p>
+                <button id="burstAgainBtn" class="mt-6 px-6 py-2.5 rounded-full bg-gradient-to-r from-roseSoft to-gold text-white font-semibold shadow-md hover:opacity-95 transition">
+                    Launch More Sparkles ✨
+                </button>
+            </div>
+
+            <!-- Live Timer Cards -->
+            <div id="timerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-3xl">
+                <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center">
+                    <span id="days" class="font-serif font-bold text-4xl sm:text-6xl text-plum tick-pop">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-plumMuted font-semibold mt-2">Days</span>
+                </div>
+                <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center">
+                    <span id="hours" class="font-serif font-bold text-4xl sm:text-6xl text-plum tick-pop">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-plumMuted font-semibold mt-2">Hours</span>
+                </div>
+                <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center">
+                    <span id="minutes" class="font-serif font-bold text-4xl sm:text-6xl text-plum tick-pop">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-plumMuted font-semibold mt-2">Minutes</span>
+                </div>
+                <div class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center">
+                    <span id="seconds" class="font-serif font-bold text-4xl sm:text-6xl text-[#C86B85] tick-pop">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-plumMuted font-semibold mt-2">Seconds</span>
+                </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+                <a href="#notes" class="px-6 py-3 rounded-full bg-plum text-cream font-semibold text-sm shadow-lg hover:bg-plumMuted transition transform hover:-translate-y-0.5">
+                    Open Your Little Notes 💌
+                </a>
+                <a href="#wish" class="px-6 py-3 rounded-full glass-pill text-plum font-semibold text-sm hover:bg-blush/50 transition transform hover:-translate-y-0.5">
+                    Make a Birthday Wish 🕯️
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE FLOATING ENVELOPES / NOTE JAR -->
+        <section id="notes" class="text-center">
+            <div class="mb-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-[#C86B85] font-bold">From My Heart To Yours</span>
+                <h2 class="font-script text-4xl sm:text-6xl text-plum mt-1">Little Reasons I Adore You</h2>
+                <p class="text-plumMuted text-sm sm:text-base max-w-lg mx-auto mt-2">
+                    Tap any sealed envelope below to read a tiny reminder of why having you as my sister is my favorite plot twist.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button id="randomNoteBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#E8A5B0] to-[#C8A2C8] text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+                    ✨ Open a Random Note
+                </button>
+                <button id="openAddNoteBtn" class="px-5 py-2.5 rounded-full glass-pill text-plum font-semibold text-sm hover:bg-white/80 transition">
+                    + Leave a Note
+                </button>
+            </div>
+
+            <!-- Envelopes Grid -->
+            <div id="envelopesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE SCRATCH CARD / SURPRISE REVEAL -->
+        <section id="surprise" class="text-center flex flex-col items-center">
+            <div class="mb-8">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">A Little Secret Promise</span>
+                <h2 class="font-script text-4xl sm:text-6xl text-plum mt-1">Scratch to Reveal Your Gift</h2>
+                <p class="text-plumMuted text-sm sm:text-base max-w-md mx-auto mt-2">
+                    gently rub the label with your cute little finger to uncover a special bday coupon
+                </p>
+            </div>
+
+            <div class="relative w-full max-w-md h-56 sm:h-60 rounded-3xl overflow-hidden shadow-xl border-4 border-white/80 select-none">
+                <!-- Revealed Underneath Content -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#FFF5F7] via-[#FFF9F0] to-[#F4ECFC] flex flex-col items-center justify-center p-6 text-center">
+                    <span class="text-3xl mb-2">☕💖</span>
+                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-plum leading-snug">Official Sister Coupon</h3>
+                    <p class="text-sm sm:text-base text-plumMuted mt-2 font-medium leading-relaxed">
+                        One treat at your fav place at my cost, + unlimited edits for 1 month + whenever you want me for shoots at any time + whatever you want one additional wish
+                    </p>
+                    <span class="mt-3 text-xs uppercase tracking-widest text-[#C86B85] font-bold">Redeemable Anytime ✨</span>
+                </div>
+                <!-- Scratch Canvas Layer -->
+                <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>
+            </div>
+
+            <button id="resetScratchBtn" class="mt-4 text-xs font-semibold text-plumMuted hover:text-plum underline underline-offset-4 transition">
+                Reset Scratch Foil
+            </button>
+        </section>
+
+        <!-- 4. HEARTFELT WAX-SEAL LETTER SECTION -->
+        <section id="letter" class="flex flex-col items-center text-center">
+            <div class="mb-8">
+                <span class="text-xs uppercase tracking-[0.25em] text-[#C86B85] font-bold">Read Slowly</span>
+                <h2 class="font-script text-4xl sm:text-6xl text-plum mt-1">A Letter for Didiiiiii</h2>
+            </div>
+
+            <div class="w-full max-w-2xl">
+                <!-- Closed Envelope Header -->
+                <button id="toggleLetterBtn" class="w-full glass-card rounded-3xl p-8 sm:p-10 flex flex-col items-center justify-center relative group cursor-pointer hover:bg-white/70 transition">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#D96B84] to-[#A6425B] text-cream shadow-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform border-2 border-champagne/60">
+                        ♥
+                    </div>
+                    <h3 class="font-serif italic text-2xl sm:text-3xl text-plum">To: My Favorite Person, Didiiiiii</h3>
+                    <p id="letterCtaText" class="text-xs uppercase tracking-[0.2em] text-plumMuted mt-2 font-semibold">
+                        Tap the wax seal to open ✦
+                    </p>
+                </button>
+
+                <!-- Unfolding Paper -->
+                <div id="letterPaper" class="letter-paper bg-[#FFFDF9] rounded-b-3xl shadow-2xl border border-champagne/60 text-left px-6 sm:px-12 mt-2 relative">
+                    <div class="py-8 sm:py-12 space-y-5 font-serif text-lg sm:text-xl text-plum/90 leading-relaxed">
+                        <p class="font-script text-3xl text-[#C86B85]">Didiiiiii, happppppyy birthday in advance! The timer has begun.</p>
+                        <p>
+                            I don’t say this nearly enough mostly because teasing you is way more entertaining but I genuinely don't know what I would do without you. Having an elder sister like you feels like having a built-in compass jisko khudka rasta pata nahi, phir bhi mujhe pehle support karti hai, and my lifelong best friend, all rolled into one slightly dramatic package.
+                        </p>
+                        <p>
+                            For sure, this year is going to be all yours. Jo tu chahti hai, tujhe milega, and you will be more productive and better this time. And for sure, as always, I am going to help you but no spoon-feeding, anyway!
+                        </p>
+                        <p>
+                            Even though I will always yell at you faltu mein because I like it and take way too long to reply to your texts, I am always rooting for you the loudest. Here’s to 2027 being the softest, happiest, most magical year of your life yet.
+                        </p>
+                        <p class="pt-4">
+                            With all my love, I wish you the happiest birthday of your life in advance (and zero refunds!),<br>
+                            <span class="font-script text-3xl text-plum mt-1 inline-block">Your Little Brother 💖</span><br>
+                            <span class="inline-block mt-1">Abhi toh start hai, aage aage dekh hota hai kya.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MAKE A WISH / INTERACTIVE CANDLE -->
+        <section id="wish" class="text-center flex flex-col items-center">
+            <div class="mb-8">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-bold">Close Your Eyes</span>
+                <h2 class="font-script text-4xl sm:text-6xl text-plum mt-1">Make a Birthday Wish</h2>
+                <p id="wishHint" class="text-plumMuted text-sm sm:text-base max-w-md mx-auto mt-2">
+                    Tap the glowing candle flame to blow it out and send your wish up to the stars.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl px-8 sm:px-16 py-12 flex flex-col items-center justify-center relative overflow-hidden w-full max-w-md">
+                <!-- Interactive Cake Illustration (Pure CSS) -->
+                <div id="cakeContainer" class="relative mt-10 mb-4 cursor-pointer group select-none" role="button" aria-label="Blow out the birthday candle">
+                    <!-- Smoke Wisps Container -->
+                    <div id="smokeContainer" class="absolute -top-12 left-1/2 -translate-x-1/2 w-10 h-16 pointer-events-none"></div>
+
+                    <!-- Candle Flame -->
+                    <div id="candleFlame" class="candle-flame w-5 h-8 bg-gradient-to-t from-[#FF9F1C] via-[#FFD166] to-[#FFFDF5] rounded-[50%_50%_50%_50%_/_65%_65%_35%_35%] mx-auto mb-0.5 transition-opacity duration-300"></div>
+                    <!-- Wick -->
+                    <div class="w-1 h-2 bg-plum/70 mx-auto rounded-full"></div>
+                    <!-- Candle Body -->
+                    <div class="w-5 h-16 mx-auto rounded-t-md bg-gradient-to-r from-[#FADADD] via-[#FFF0F3] to-[#E8A5B0] shadow-inner border-b border-roseSoft/50 relative overflow-hidden">
+                        <div class="w-full h-1.5 bg-white/50 rotate-12 mt-3"></div>
+                        <div class="w-full h-1.5 bg-white/50 rotate-12 mt-4"></div>
+                    </div>
+                    <!-- Top Cake Layer -->
+                    <div class="w-36 h-14 mx-auto -mt-1 rounded-t-2xl bg-gradient-to-b from-[#FFE6EB] to-[#F7CAD0] relative shadow-sm border-b-4 border-white/60">
+                        <!-- Frosting Drips -->
+                        <div class="absolute top-0 left-3 w-4 h-6 bg-white/85 rounded-b-full"></div>
+                        <div class="absolute top-0 left-10 w-5 h-8 bg-white/85 rounded-b-full"></div>
+                        <div class="absolute top-0 left-18 w-4 h-5 bg-white/85 rounded-b-full"></div>
+                        <div class="absolute top-0 right-10 w-5 h-7 bg-white/85 rounded-b-full"></div>
+                        <div class="absolute top-0 right-3 w-4 h-5 bg-white/85 rounded-b-full"></div>
+                    </div>
+                    <!-- Bottom Cake Layer -->
+                    <div class="w-48 h-16 mx-auto rounded-b-xl bg-gradient-to-b from-[#E6DFF5] to-[#D6C8ED] relative shadow-md flex items-center justify-around px-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-sm"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white shadow-sm"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-sm"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white shadow-sm"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-sm"></span>
+                    </div>
+                    <!-- Cake Stand Plate -->
+                    <div class="w-56 h-3 mx-auto bg-white/90 rounded-full shadow-lg border border-champagne/50 mt-0.5"></div>
+                </div>
+
+                <!-- Wish Granted Message -->
+                <div id="wishMessage" class="hidden mt-4 text-center">
+                    <p class="font-script text-3xl text-[#C86B85]">Wish Sent to the Stars! ✨</p>
+                    <p class="text-sm text-plumMuted mt-1">May every little hope in your heart bloom beautifully this year.</p>
+                    <button id="relightCandleBtn" class="mt-4 px-5 py-1.5 rounded-full glass-pill text-xs font-semibold text-plum hover:bg-blush/50 transition">
+                        Relight Candle 🔥
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-plumMuted/80 text-xs sm:text-sm pt-6">
+            <p>Crafted with endless warmth, soft sparkles & sibling love for <span class="font-script text-xl text-plum">Didiiiiii</span> ✨</p>
+        </footer>
+    </main>
+
+    <!-- NOTE MODAL -->
+    <div id="noteModal" class="fixed inset-0 z-50 bg-plum/30 backdrop-blur-sm hidden items-center justify-center p-4 modal-fade">
+        <div class="bg-[#FFFDF9] rounded-3xl p-7 sm:p-9 max-w-md w-full shadow-2xl border border-blush relative transform transition-all">
+            <button id="closeNoteModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-blush/40 text-plum flex items-center justify-center hover:bg-blush transition" aria-label="Close note">✕</button>
+            <div class="text-3xl mb-3" id="modalNoteEmoji">💌</div>
+            <h3 id="modalNoteTitle" class="font-script text-3xl text-plum mb-3">A Little Reminder</h3>
+            <p id="modalNoteText" class="font-serif text-lg sm:text-xl text-plumMuted leading-relaxed"></p>
+            <div class="mt-6 flex justify-end">
+                <button id="nextRandomNoteBtn" class="px-4 py-2 rounded-full bg-blush/60 text-plum text-xs font-semibold hover:bg-blush transition">Read Another ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD CUSTOM NOTE MODAL -->
+    <div id="addNoteModal" class="fixed inset-0 z-50 bg-plum/30 backdrop-blur-sm hidden items-center justify-center p-4 modal-fade">
+        <div class="bg-[#FFFDF9] rounded-3xl p-7 max-w-md w-full shadow-2xl border border-lavender relative">
+            <button id="closeAddNoteBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-lavender/60 text-plum flex items-center justify-center hover:bg-lavender transition" aria-label="Close">✕</button>
+            <h3 class="font-script text-3xl text-plum mb-2">Write a Note for Didiiiiii</h3>
+            <p class="text-xs text-plumMuted mb-4">Your note will be saved right here in this browser.</p>
+            <form id="addNoteForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-plum mb-1">Short Title</label>
+                    <input id="customNoteTitle" type="text" maxlength="40" required placeholder="e.g., Remember when..." class="w-full rounded-xl border border-blush px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-roseSoft/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-plum mb-1">Your Message</label>
+                    <textarea id="customNoteBody" rows="4" maxlength="300" required placeholder="Write something sweet, funny, or emotional..." class="w-full rounded-xl border border-blush px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-roseSoft/50"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-full bg-gradient-to-r from-[#E8A5B0] to-[#C8A2C8] text-white font-semibold text-sm shadow-md hover:opacity-95 transition">
+                    Seal & Add Envelope 💌
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. BACKGROUND DREAMY BOKEH & FLOATING PETALS CANVAS
+        ========================================================= */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgWidth, bgHeight;
+        let bokehOrbs = [];
+        let petals = [];
+
+        function resizeBg() {
+            bgWidth = bgCanvas.width = window.innerWidth;
+            bgHeight = bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBg);
+        resizeBg();
+
+        const orbColors = ['rgba(250, 218, 221, 0.45)', 'rgba(230, 223, 245, 0.45)', 'rgba(244, 223, 200, 0.35)', 'rgba(255, 255, 255, 0.5)'];
+        for (let i = 0; i < 18; i++) {
+            bokehOrbs.push({
+                x: Math.random() * bgWidth,
+                y: Math.random() * bgHeight,
+                r: 25 + Math.random() * 65,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                color: orbColors[Math.floor(Math.random() * orbColors.length)]
+            });
+        }
+
+        for (let i = 0; i < 22; i++) {
+            petals.push({
+                x: Math.random() * bgWidth,
+                y: Math.random() * bgHeight,
+                size: 5 + Math.random() * 7,
+                speedY: 0.4 + Math.random() * 0.8,
+                speedX: Math.sin(Math.random() * Math.PI) * 0.4,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02,
+                opacity: 0.35 + Math.random() * 0.4
+            });
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+            bokehOrbs.forEach(o => {
+                o.x += o.vx;
+                o.y += o.vy;
+                if (o.x < -o.r) o.x = bgWidth + o.r;
+                if (o.x > bgWidth + o.r) o.x = -o.r;
+                if (o.y < -o.r) o.y = bgHeight + o.r;
+                if (o.y > bgHeight + o.r) o.y = -o.r;
+
+                bgCtx.beginPath();
+                bgCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = o.color;
+                bgCtx.fill();
+            });
+
+            petals.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.25;
+                p.angle += p.spin;
+                if (p.y > bgHeight + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * bgWidth;
+                }
+
+                bgCtx.save();
+                bgCtx.translate(p.x, p.y);
+                bgCtx.rotate(p.angle);
+                bgCtx.beginPath();
+                bgCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(244, 180, 198, ${p.opacity})`;
+                bgCtx.fill();
+                bgCtx.restore();
+            });
+
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        /* =========================================================
+           2. CONFETTI CANVAS & CELEBRATION BURST
+        ========================================================= */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        const confettiColors = ['#FADADD', '#E8A5B0', '#E6DFF5', '#F4DFC8', '#D4A373', '#FFD166', '#C86B85'];
+        function launchConfetti(count = 80) {
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -10 - Math.random() * 40,
+                    w: 6 + Math.random() * 6,
+                    h: 4 + Math.random() * 5,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    vx: (Math.random() - 0.5) * 3.5,
+                    vy: 2 + Math.random() * 3.5,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    opacity: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.rotSpeed;
+                p.opacity -= 0.004;
+                if (p.y > confettiCanvas.height + 20 || p.opacity <= 0) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.globalAlpha = Math.max(p.opacity, 0);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        /* =========================================================
+           3. LIVE COUNTDOWN TIMER (January 28, 2027)
+        ========================================================= */
+        const targetDate = new Date('2027-01-28T00:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const timerGrid = document.getElementById('timerGrid');
+        const celebrationBanner = document.getElementById('celebrationBanner');
+        const countdownSubtitle = document.getElementById('countdownSubtitle');
+        const previewCelebrateBtn = document.getElementById('previewCelebrateBtn');
+        const celebrateBtnText = document.getElementById('celebrateBtnText');
+        const burstAgainBtn = document.getElementById('burstAgainBtn');
+        let previewMode = false;
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0 || previewMode) {
+                timerGrid.classList.add('hidden');
+                celebrationBanner.classList.remove('hidden');
+                countdownSubtitle.textContent = "Happy Birthday, Didiiiiii! May every single wish come true ✨";
+                return;
+            }
+
+            timerGrid.classList.remove('hidden');
+            celebrationBanner.classList.add('hidden');
+            countdownSubtitle.textContent = "Counting down every heartbeat until your special day, Didiiiiii ✨";
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = pad(d);
+            hoursEl.textContent = pad(h);
+            minutesEl.textContent = pad(m);
+            secondsEl.textContent = pad(s);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        previewCelebrateBtn.addEventListener('click', () => {
+            previewMode = !previewMode;
+            celebrateBtnText.textContent = previewMode ? 'Back to Timer' : 'Preview Party';
+            updateCountdown();
+            if (previewMode) launchConfetti(100);
+        });
+        burstAgainBtn.addEventListener('click', () => launchConfetti(100));
+
+        /* =========================================================
+           4. INTERACTIVE ENVELOPES / RANDOM NOTES (ALL 7 NOTES)
+        ========================================================= */
+        const defaultNotes = [
+            {
+                emoji: '🛡️',
+                title: 'My Built-In Safe Place',
+                text: 'No matter how chaotic life gets, talking to you is useless kyuki tujhe khud smjh ni ata me bol kya rha hu 😂'
+            },
+            {
+                emoji: '🌸',
+                title: 'Quietly Admiring',
+                text: "You probably don't notice how much I look up to the changes, grace, and strength you carry every single day in many things."
+            },
+            {
+                emoji: '👗',
+                title: 'Best Advice Giver',
+                text: 'Even when I pretend I know better, your advice is almost always right. (ONLY IN CLOTHES)'
+            },
+            {
+                emoji: '✨',
+                title: 'Your Warm Energy',
+                text: "Every room you walk into feels a little nonsense, a little louder, and a whole lot gawariyat just because you're there."
+            },
+            {
+                emoji: '📣',
+                title: 'My Forever Hype Person',
+                text: 'Even on the days I doubt myself, you somehow believe in me effortlessly—thank you for always being in my corner.'
+            },
+            {
+                emoji: '🤣',
+                title: 'Our Unmatched Laughs',
+                text: 'No one can make me laugh until my stomach hurts over the most random, stupid things quite like you do.'
+            },
+            {
+                emoji: '💖',
+                title: 'Always Proud of You',
+                text: 'Seeing you grow, chase your dreams, and handle everything with that big heart of yours makes me the luckiest little brother.'
+            }
+        ];
+
+        const STORAGE_KEY = 'didiiiiii_custom_notes_v1';
+        let customNotes = [];
+        try {
+            customNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (e) {
+            customNotes = [];
+        }
+
+        function getAllNotes() {
+            return [...defaultNotes, ...customNotes];
+        }
+
+        const envelopesGrid = document.getElementById('envelopesGrid');
+        const noteModal = document.getElementById('noteModal');
+        const modalNoteEmoji = document.getElementById('modalNoteEmoji');
+        const modalNoteTitle = document.getElementById('modalNoteTitle');
+        const modalNoteText = document.getElementById('modalNoteText');
+        const closeNoteModalBtn = document.getElementById('closeNoteModalBtn');
+        const nextRandomNoteBtn = document.getElementById('nextRandomNoteBtn');
+        const randomNoteBtn = document.getElementById('randomNoteBtn');
+
+        function openNoteModal(note) {
+            modalNoteEmoji.textContent = note.emoji || '💌';
+            modalNoteTitle.textContent = note.title;
+            modalNoteText.textContent = note.text;
+            noteModal.classList.remove('hidden');
+            noteModal.classList.add('flex');
+        }
+
+        function closeNoteModal() {
+            noteModal.classList.add('hidden');
+            noteModal.classList.remove('flex');
+        }
+
+        function renderEnvelopes() {
+            envelopesGrid.innerHTML = '';
+            const allNotes = getAllNotes();
+            allNotes.forEach((note, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'glass-card rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-1 hover:bg-white/80 transition cursor-pointer group';
+                btn.innerHTML = `
+                    <span class="text-3xl group-hover:scale-110 transition-transform">${note.emoji || '💌'}</span>
+                    <span class="font-serif font-semibold text-base sm:text-lg text-plum leading-snug">${note.title}</span>
+                    <span class="text-[10px] uppercase tracking-widest text-plumMuted/80 font-bold">Tap to open</span>
+                `;
+                btn.addEventListener('click', () => openNoteModal(note));
+                envelopesGrid.appendChild(btn);
+            });
+        }
+        renderEnvelopes();
+
+        function openRandomNote() {
+            const allNotes = getAllNotes();
+            const pick = allNotes[Math.floor(Math.random() * allNotes.length)];
+            openNoteModal(pick);
+        }
+
+        randomNoteBtn.addEventListener('click', openRandomNote);
+        nextRandomNoteBtn.addEventListener('click', openRandomNote);
+        closeNoteModalBtn.addEventListener('click', closeNoteModal);
+        noteModal.addEventListener('click', (e) => {
+            if (e.target === noteModal) closeNoteModal();
+        });
+
+        // Add Custom Note Modal
+        const openAddNoteBtn = document.getElementById('openAddNoteBtn');
+        const addNoteModal = document.getElementById('addNoteModal');
+        const closeAddNoteBtn = document.getElementById('closeAddNoteBtn');
+        const addNoteForm = document.getElementById('addNoteForm');
+
+        openAddNoteBtn.addEventListener('click', () => {
+            addNoteModal.classList.remove('hidden');
+            addNoteModal.classList.add('flex');
+        });
+        closeAddNoteBtn.addEventListener('click', () => {
+            addNoteModal.classList.add('hidden');
+            addNoteModal.classList.remove('flex');
+        });
+        addNoteModal.addEventListener('click', (e) => {
+            if (e.target === addNoteModal) {
+                addNoteModal.classList.add('hidden');
+                addNoteModal.classList.remove('flex');
+            }
+        });
+
+        addNoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('customNoteTitle').value.trim();
+            const text = document.getElementById('customNoteBody').value.trim();
+            if (!title || !text) return;
+            const newNote = { emoji: '💌', title, text };
+            customNotes.push(newNote);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(customNotes));
+            } catch (err) {}
+            renderEnvelopes();
+            addNoteForm.reset();
+            addNoteModal.classList.add('hidden');
+            addNoteModal.classList.remove('flex');
+            openNoteModal(newNote);
+        });
+
+        /* =========================================================
+           5. INTERACTIVE SCRATCH-OFF COUPON
+        ========================================================= */
+        const scratchCanvas = document.getElementById('scratchCanvas');
+        const sCtx = scratchCanvas.getContext('2d');
+        const resetScratchBtn = document.getElementById('resetScratchBtn');
+        let isScratching = false;
+
+        function initScratchCard() {
+            const rect = scratchCanvas.parentElement.getBoundingClientRect();
+            scratchCanvas.width = rect.width || 420;
+            scratchCanvas.height = rect.height || 240;
+
+            sCtx.globalCompositeOperation = 'source-over';
+            const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+            grad.addColorStop(0, '#EED6C4');
+            grad.addColorStop(0.5, '#F4DFC8');
+            grad.addColorStop(1, '#E8C5D0');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+            sCtx.fillStyle = '#4A2C40';
+            sCtx.font = '600 18px "Quicksand", sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.fillText('Scratch gently here ✨', scratchCanvas.width / 2, scratchCanvas.height / 2);
+        }
+
+        function scratchAt(clientX, clientY) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+            const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(x, y, 24, 0, Math.PI * 2);
+            sCtx.fill();
+        }
+
+        scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => { isScratching = false; });
+        scratchCanvas.addEventListener('mousemove', (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); });
+
+        scratchCanvas.addEventListener('touchstart', (e) => {
+            isScratching = true;
+            if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        scratchCanvas.addEventListener('touchend', () => { isScratching = false; });
+        scratchCanvas.addEventListener('touchmove', (e) => {
+            if (!isScratching) return;
+            if (e.touches[0]) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        resetScratchBtn.addEventListener('click', initScratchCard);
+        window.addEventListener('load', initScratchCard);
+
+        /* =========================================================
+           6. HEARTFELT WAX-SEAL LETTER TOGGLE
+        ========================================================= */
+        const toggleLetterBtn = document.getElementById('toggleLetterBtn');
+        const letterPaper = document.getElementById('letterPaper');
+        const letterCtaText = document.getElementById('letterCtaText');
+        let isLetterOpen = false;
+
+        toggleLetterBtn.addEventListener('click', () => {
+            isLetterOpen = !isLetterOpen;
+            if (isLetterOpen) {
+                letterPaper.classList.add('open');
+                letterCtaText.textContent = "Tap seal to fold letter ✦";
+            } else {
+                letterPaper.classList.remove('open');
+                letterCtaText.textContent = "Tap the wax seal to open ✦";
+            }
+        });
+
+        /* =========================================================
+           8. INTERACTIVE CANDLE / MAKE A WISH
+        ========================================================= */
+        const cakeContainer = document.getElementById('cakeContainer');
+        const candleFlame = document.getElementById('candleFlame');
+        const smokeContainer = document.getElementById('smokeContainer');
+        const wishMessage = document.getElementById('wishMessage');
+        const wishHint = document.getElementById('wishHint');
+        const relightCandleBtn = document.getElementById('relightCandleBtn');
+        let isLit = true;
+
+        function blowOutCandle() {
+            if (!isLit) return;
+            isLit = false;
+            candleFlame.style.opacity = '0';
+            wishHint.textContent = "Your wish is floating up into the twilight sky...";
+            wishMessage.classList.remove('hidden');
+            launchConfetti(60);
+
+            // Spawn smoke wisps
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const wisp = document.createElement('div');
+                    wisp.className = 'smoke-wisp absolute bottom-0 left-1/2 w-5 h-5 rounded-full bg-gray-300/60 blur-[2px]';
+                    smokeContainer.appendChild(wisp);
+                    setTimeout(() => wisp.remove(), 2300);
+                }, i * 250);
+            }
+        }
+
+        cakeContainer.addEventListener('click', blowOutCandle);
+        relightCandleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isLit = true;
+            candleFlame.style.opacity = '1';
+            wishMessage.classList.add('hidden');
+            wishHint.textContent = "Tap the glowing candle flame to blow it out and send your wish up to the stars.";
+        });
+
+        /* =========================================================
+           9. SYNTHESIZED MUSIC BOX MELODY (Web Audio API)
+        ========================================================= */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+        const musicBtn = document.getElementById('musicToggleBtn');
+        const musicDot = document.getElementById('musicDot');
+
+        // Gentle dreamy lullaby / music-box notes (frequencies in Hz)
+        const melody = [
+            523.25, 659.25, 783.99, 659.25,
+            587.33, 698.46, 880.00, 698.46,
+            523.25, 659.25, 783.99, 1046.50,
+            987.77, 783.99, 659.25, 587.33
+        ];
+        let noteIdx = 0;
+
+        function playChime(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.9);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            isPlayingMusic = !isPlayingMusic;
+            if (isPlayingMusic) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                musicDot.style.opacity = '1';
+                playChime(melody[noteIdx % melody.length]);
+                noteIdx++;
+                musicInterval = setInterval(() => {
+                    playChime(melody[noteIdx % melody.length]);
+                    noteIdx++;
+                }, 650);
+            } else {
+                musicDot.style.opacity = '0';
+                clearInterval(musicInterval);
+            }
+        });
+    </script>
+</body>
+</html>
